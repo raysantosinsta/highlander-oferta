@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Check, Copy, ExternalLink, MessageCircle } from 'lucide-react';
+import { buildWhatsAppUrl, WHATSAPP_DISPLAY } from '../data/landingData';
 
 export function ClosingSection() {
   const [name, setName] = useState('');
@@ -38,8 +39,12 @@ export function ClosingSection() {
   }
 
   const whatsappHref = submittedMessage
-    ? `https://wa.me/5500000000000?text=${encodeURIComponent(submittedMessage)}`
+    ? buildWhatsAppUrl(submittedMessage)
     : undefined;
+
+  const directWhatsAppHref = buildWhatsAppUrl(
+    'Olá! Quero saber mais sobre o Pacote Acelerador B2B (2 Páginas + Anúncios).',
+  );
 
   return (
     <section id="fechamento" className="py-16 md:py-24 bg-surface-container-low">
@@ -113,6 +118,18 @@ export function ClosingSection() {
               <span>Solicitar proposta no WhatsApp</span>
             </button>
           </form>
+
+          <p className="font-body text-[14px] leading-[20px] text-on-surface-variant">
+            Atendimento direto pelo WhatsApp{' '}
+            <a
+              href={directWhatsAppHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-label font-semibold text-primary hover:underline underline-offset-4 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+            >
+              {WHATSAPP_DISPLAY}
+            </a>
+          </p>
 
           {submittedMessage && (
             <div

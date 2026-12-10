@@ -57,6 +57,13 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'Dúvidas', href: '#faq' },
 ];
 
+export const WHATSAPP_NUMBER = '5585984372865';
+export const WHATSAPP_DISPLAY = '(85) 98437-2865';
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 export const MONEY_PATH_STEPS: MoneyPathStep[] = [
   {
     id: 'anuncio',
