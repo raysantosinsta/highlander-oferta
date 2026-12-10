@@ -1,0 +1,6 @@
+{
+  "name": "Acelerador B2B",
+  "description": "Pacote Acelerador B2B — Estrutura completa de 2 Páginas + Anúncios focada em conversão no WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
